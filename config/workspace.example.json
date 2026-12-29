@@ -1,0 +1,15 @@
+{
+  "schemaVersion": 1,
+  "game": {
+    "platform": null,
+    "input": null
+  },
+  "tools": {
+    "devkitPro": null
+  },
+  "switch": {
+    "host": null,
+    "port": 4150,
+    "authTokenEnv": null
+  }
+}

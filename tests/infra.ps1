@@ -38,6 +38,8 @@ foreach ($action in @('status','build','deploy')) {
     $j=$r.Text | ConvertFrom-Json -AsHashtable
     Assert ($j.schemaVersion -eq 1 -and $j.project -ceq 'metalcomp-nx' -and $j.displayName -ceq 'Metalcomp NX' -and $j.stage -eq 'scaffold' -and $j.action -eq $action) "$action reports matching scaffold identity"
     Assert (-not $j.switchAutomation.contacted -and -not $j.switchAutomation.authorizedInCli) "$action never contacts Switch"
+    Assert ($j.blockers -is [array]) "$action blockers stay an array"
+    Assert ($j.hostReference.selected -and $j.hostReference.target -ceq 'win-x64-d3d11' -and -not $j.hostReference.verifiedByInspection) "$action distinguishes host receipt presence from verification"
     Assert ($j.result -eq $(if ($action -eq 'status') { 'inspection-only' } else { 'dry-run-blocked' })) "$action is not mislabeled as execution"
     Assert ($j.projectVolume.freeBytes -ge 0 -and $j.projectVolume.largeOperationFloorBytes -eq 20GB) "$action records disk budget"
 }

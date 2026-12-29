@@ -1,4 +1,4 @@
-# Requires PowerShell 7.4+. The scaffold has no build or deployment implementation.
+# Requires PowerShell 7.4+. The Switch scaffold has no build or deployment implementation; the host reference is separate.
 #Requires -Version 7.4
 [CmdletBinding()]
 param(
@@ -115,6 +115,8 @@ try {
     foreach ($name in @('git','pwsh','python','cmake','ninja')) {
         $commands[$name] = [bool](Get-Command -Name $name -CommandType Application -ErrorAction SilentlyContinue)
     }
+    $hostPath = Join-Path $root 'tools/host-dependencies.lock.json'
+    $hostSelected = Test-Path -LiteralPath $hostPath -PathType Leaf
     $state = [ordered]@{
         schemaVersion=1
         project='metalcomp-nx'
@@ -122,7 +124,14 @@ try {
         action=$Action
         stage='scaffold'
         result=if ($Action -eq 'status') { 'inspection-only' } else { 'dry-run-blocked' }
-        blockers=@('base-unselected','owned-input-not-verified','build-backend-unimplemented')
+        blockers=@(if ($hostSelected) { 'switch-backend-unimplemented' } else { 'base-unselected','owned-input-not-verified','build-backend-unimplemented' })
+        hostReference=@{
+            selected=$hostSelected
+            target=if ($hostSelected) { 'win-x64-d3d11' } else { $null }
+            inputReceiptPresent=(Test-Path -LiteralPath (Join-Path $root 'reports/host/input.json') -PathType Leaf)
+            buildReceiptPresent=(Test-Path -LiteralPath (Join-Path $root 'build/host/manifest.json') -PathType Leaf)
+            verifiedByInspection=$false
+        }
         privateConfigPresent=$parsed.InputPresent
         selectedInputPlatform=$cfg.game.platform
         inputPathState=$inputState
@@ -144,6 +153,7 @@ try {
         "Project volume free: $([math]::Round($freeBytes / 1GB,2)) GiB (large-operation floor: 20 GiB)."
         "devkitPro files detected: $($state.devkitPro.rootFound); compile/link not checked."
         "Switch automation configured: $($state.switchAutomation.configured); not contacted."
+        if ($hostSelected) { 'Windows host reference is separate: tools/host_baseline.py (receipts not validated by this status command).' }
         "Blockers: $($state.blockers -join ', ')."
     }
     exit 0

@@ -1,5 +1,7 @@
 # Локальная инфраструктура и сборка
 
+**Windows x86-64 / D3D11:** отдельная [инструкция воспроизводимой host-сборки](host-baseline.md). Команды ниже относятся к scaffold и не собирают Switch backend.
+
 PowerShell 7.4+ и Git (для проверки Git). Запусти из корня проекта metalcomp-nx на Windows:
 
 ~~~powershell

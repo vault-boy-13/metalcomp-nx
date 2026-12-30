@@ -1,0 +1,14 @@
+# CPU: уменьшать работу, а не переставлять ожидание
+
+[Карта](coverage.md#deep-technical-audit) · [ARM64](arm64-techniques.md) · [потоки](threading-techniques.md).
+
+| Очерёдность проверки | Авторские результаты и переносимый метод |
+|---|---|
+| Отделить producer / GX decode / render prep / submit / IRQ & I/O wait | [LM](projects/lm-nx.md) GXCopyDisp 3,5 мс handoff, не арифметика; mallinfo ~10 мс и per-GX timers ~2 мс меняли измерение. [MKDD](projects/mkdd-nx.md) RTGP screen 60 при 37–59 unique, queue stalls до 1,2 с / 5 с. First compare same unique work and clocks. |
+| Pure work reduction | [PSO](projects/psoplus-nx.md), 37c5f64/92f0f7d: 817/1520 cullable-only list skips, 27,6→30,1; GP 35,4→18,3 мс matched VR Temple, no side effects/remove room. [MKDD](projects/mkdd-nx.md) reuse matrix-stage lists 72→92%, decode busy 60→38%, same courses; previously equal-size re-store waited for old clone. |
+| Cache format/layout, not all draws | [PSO vector register-copy](projects/psoplus-nx.md) 6,44→1,32 мс isolated benchmark. [Rebel Strike](projects/rebel-strike-nx.md) native FIFO branch 32,4→37,8 avg and thread 25,0→19,1 мс on same 720p script under OC; one run per row. [Rogue Leader](projects/rogue-leader-nx.md) main draw/tcache/DI and nonblocking work grouped, no one-sha isolated FPS. |
+| Generated overhead only if flat guest profile | [SSX](projects/ssx-on-tour-nx.md) ≥195k back-edges/frame on heavy CPU sections, RAM-only stack/sdata practical 25,48→27,08, compiler illusions (restrict/spills) false positive. [LM](projects/lm-nx.md) local PS paths 37,1→35,9 ms grouped; [FBK](projects/falsebound-kingdom-nx.md) sampling hot PSMTXConcat 18–21% isn't savings. |
+| Storage and startup separately | [SFA](projects/star-fox-adventures-nx.md) recipe DB merge ~32 s cold/~6 s subsequent removed, no gameplay impact proved. [MKDD](projects/mkdd-nx.md) disc_lock in hitches 7,4% vs 0,09% snapshots; split read-window/file locks and async log validated on PC only. [Harvest Moon](projects/harvest-moon-magical-melody-nx.md) leak reported, no RSS/time pair. |
+| Instrument after move | [MP2](projects/metroid-prime-2-nx.md) 6400→800 draws and GPU 37→6,4 ms **slower** when CPU expanded lines (23,9→18,8), GPU route finally reached map60. [Scooby](projects/scooby-doo-no100f-nx.md) Stable boot ≠ faster CPU, 31,55→31,55 ms on patrol. |
+
+Metalcomp priorities: first correct D-host and own NX backend qualification; when measuring, prove candidate active and find where work was removed, not elapsed time moved. Add compatible saved baseline with same scene/camera/content/route, profiler-on separate from final rate. Potential discard decisions: static conservative true frustum/room bounds, no guessed LOD cut on gameplay triggers, no game-world state suppression by renderer. Input latency and audio queue underruns are criteria, not incidental.

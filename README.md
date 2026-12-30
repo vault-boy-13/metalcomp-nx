@@ -2,7 +2,7 @@
 
 Unofficial native porting project for **Metal Arms: Glitch in the System** on Nintendo Switch 1 (Erista / Mariko).
 
-**Status: GameCube reference bring-up.** The selected input is GameCube USA GM5E7D rev 0, with a pinned Windows x86-64 reference builder. No Switch build, device validation or performance claim.
+**Status: early native Switch bring-up.** The ARM64/deko3d build reaches the original main menu and Hero Training on Ryubing. A physical Switch launch and original title menu were verified on 30 December 2026; performance is very poor and visible white pixel artifacts remain. This is not a playable release. The pinned Windows x86-64 reference is separate.
 
 ## Goals
 
@@ -14,7 +14,7 @@ Unofficial native porting project for **Metal Arms: Glitch in the System** on Ni
 
 ## Getting started
 
-This is not a playable Switch release. The separate [Windows host reference](docs/host-baseline.md) documents the pinned source build and QA from your own disc. The Switch workspace CLI remains inspection-only.
+This is not a playable Switch release. The separate [Windows host reference](docs/host-baseline.md) documents the pinned source build and QA from your own disc. See the [separate diagnostic NRO build](docs/build.md#diagnostic-nro); the old workspace CLI remains inspection-only.
 
 See [build instructions](docs/build.md), [current state](docs/current-state.md), [roadmap](docs/roadmap.md) and [donor audit](docs/donor-audit.md).
 
@@ -34,7 +34,7 @@ Project-authored infrastructure and any future third-party components have separ
 
 Metalcomp NX — подготовка неофициального нативного ARM64-порта игры Metal Arms: Glitch in the System на Nintendo Switch первого поколения. Рендерер deko3d. Цели на штатных частотах: устойчивые 60 FPS, минимум 30 FPS; это цели, не результаты.
 
-Выбрана версия GameCube USA GM5E7D rev 0. Для проверки есть отдельная [команда Windows-сборки из своего диска](docs/host-baseline.md); сборки NRO и запуска на Switch нет. [Начать с документации](AGENTS.md) · [Команды](docs/build.md) · [Состояние](docs/current-state.md).
+Выбрана версия GameCube USA GM5E7D rev 0. Для проверки есть отдельная [команда Windows-сборки из своего диска](docs/host-baseline.md); локальная сборка NRO доходит до Hero Training в Ryubing; запуск и главное меню на физической Switch подтверждены. Производительность крайне низкая, есть белые точки; играбельность и целевые FPS не подтверждены. [Начать с документации](AGENTS.md) · [Команды](docs/build.md) · [Состояние](docs/current-state.md).
 
 ### Авторские права и статус проекта
 
